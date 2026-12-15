@@ -1,0 +1,24 @@
+README.md
+  h_ee330221b1947b 82-83
+apps/mcp/server.ts
+  h_ee330221b1947b 33-35,125,142-143,158
+package-lock.json
+  h_ee330221b1947b 3,9
+package.json
+  h_ee330221b1947b 3
+skills/task-map/SKILL.md
+  h_ee330221b1947b 26-49
+tests/integration.test.ts
+  h_ee330221b1947b 7,323-379
+---
+{
+  "schema_version": "zax-attestation/1.2.0",
+  "base_commit_sha": "66174631fad20f5fab857469a88503746f6b8508",
+  "prompts": {},
+  "humans": {
+    "h_ee330221b1947b": {
+      "author": "28900489+timulys@users.noreply.github.com"
+    }
+  },
+  "attribution_source": "human_fallback"
+}
