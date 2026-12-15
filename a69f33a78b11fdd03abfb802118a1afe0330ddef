@@ -1,0 +1,94 @@
+.gitignore
+  h_ee330221b1947b 1-14
+.prettierignore
+  h_ee330221b1947b 1-7
+.prettierrc
+  h_ee330221b1947b 1-6
+AGENTS.md
+  h_ee330221b1947b 1-7
+CLAUDE.md
+  h_ee330221b1947b 1-7
+README.md
+  h_ee330221b1947b 1-112
+apps/api/http.ts
+  h_ee330221b1947b 1-114
+apps/api/index.ts
+  h_ee330221b1947b 1-21
+apps/api/store.ts
+  h_ee330221b1947b 1-364
+apps/mcp/server.ts
+  h_ee330221b1947b 1-185
+apps/web/Editor.tsx
+  h_ee330221b1947b 1-535
+apps/web/Notes.tsx
+  h_ee330221b1947b 1-405
+apps/web/TaskGraph.tsx
+  h_ee330221b1947b 1-362
+apps/web/index.html
+  h_ee330221b1947b 1-14
+apps/web/main.tsx
+  h_ee330221b1947b 1-859
+apps/web/noteSections.ts
+  h_ee330221b1947b 1-111
+apps/web/public/mark.svg
+  h_ee330221b1947b 1-5
+apps/web/style.css
+  h_ee330221b1947b 1-1922
+apps/web/ui.tsx
+  h_ee330221b1947b 1-255
+apps/web/useBranchFolds.ts
+  h_ee330221b1947b 1-26
+bin/agents.mjs
+  h_ee330221b1947b 1-171
+bin/service.mjs
+  h_ee330221b1947b 1-152
+bin/task-map.mjs
+  h_ee330221b1947b 1-109
+package-lock.json
+  h_ee330221b1947b 1-3007
+package.json
+  h_ee330221b1947b 1-54
+packages/shared/model.ts
+  h_ee330221b1947b 1-149
+scripts/bundle.mjs
+  h_ee330221b1947b 1-57
+scripts/package.mjs
+  h_ee330221b1947b 1-111
+skills/task-map-dev/SKILL.md
+  h_ee330221b1947b 1-19
+skills/task-map-dev/agents/openai.yaml
+  h_ee330221b1947b 1-4
+skills/task-map/SKILL.md
+  h_ee330221b1947b 1-38
+skills/task-map/agents/openai.yaml
+  h_ee330221b1947b 1-4
+tests/browser.ts
+  h_ee330221b1947b 1-432
+tests/cli.test.mjs
+  h_ee330221b1947b 1-189
+tests/helpers.ts
+  h_ee330221b1947b 1-36
+tests/integration.test.ts
+  h_ee330221b1947b 1-321
+tests/noteSections.test.ts
+  h_ee330221b1947b 1-99
+tests/notes.browser.ts
+  h_ee330221b1947b 1-312
+tests/store.test.ts
+  h_ee330221b1947b 1-483
+tsconfig.json
+  h_ee330221b1947b 1-15
+vite.config.ts
+  h_ee330221b1947b 1-22
+---
+{
+  "schema_version": "zax-attestation/1.2.0",
+  "base_commit_sha": "a69f33a78b11fdd03abfb802118a1afe0330ddef",
+  "prompts": {},
+  "humans": {
+    "h_ee330221b1947b": {
+      "author": "28900489+timulys@users.noreply.github.com"
+    }
+  },
+  "attribution_source": "human_fallback"
+}
