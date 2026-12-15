@@ -1,6 +1,6 @@
 {
   "name": "task-map-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Claude Code와 Codex가 함께 쓰는 로컬 작업 지도",
   "type": "module",

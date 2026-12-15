@@ -30,6 +30,9 @@ export function agentServer(store: Store, agent: Actor, notify: () => void) {
   }
   const read = { readOnlyHint: true, openWorldHint: false }
   const write = { destructiveHint: false, openWorldHint: false }
+  const note = newItem.shape.note.describe(
+    'When writing a detail note, start with ## 진행 내용. Usually give 2–4 sentences explaining the concrete problem, why it matters, what changes and the current scope. Use known facts only. Add decisions with reasons, observed checks and next steps when relevant. Before editing, read the full note with get_item and preserve its context. Omit note for status-only changes.',
+  )
   server.registerTool(
     'list_items',
     {
@@ -119,7 +122,7 @@ export function agentServer(store: Store, agent: Actor, notify: () => void) {
         kind: z.enum(['project', 'work', 'group']),
         title: newItem.shape.title,
         parentId: idField.optional(),
-        note: newItem.shape.note,
+        note,
         sortOrder: newItem.shape.sortOrder,
         links: newItem.shape.links,
       },
@@ -136,8 +139,8 @@ export function agentServer(store: Store, agent: Actor, notify: () => void) {
     'capture_task',
     {
       description:
-        'Record a follow-up as an unconfirmed candidate. parentId must identify a work item, group or confirmed task. Optionally supply sortOrder. Store brief context and decisions, never secrets.',
-      inputSchema: { ...newItem.omit({ kind: true, status: true }).shape, parentId: idField },
+        'Record a follow-up as an unconfirmed candidate. parentId must identify a work item, group or confirmed task. Optionally supply sortOrder. Explain the observed problem and proposed next check. Never store secrets.',
+      inputSchema: { ...newItem.omit({ kind: true, status: true }).shape, parentId: idField, note },
       annotations: write,
     },
     (data) =>
@@ -152,7 +155,7 @@ export function agentServer(store: Store, agent: Actor, notify: () => void) {
     {
       description:
         'Supply id and latest version. Move a task or group with all descendants via parentId. Set sortOrder (nonnegative integer, ascending then ID) or omit it to append on move. Omit unchanged fields. dependsOn is separate from containment. Cycles and cross-epic dependencies are rejected. Use userConfirmed=true only for explicit user decisions: confirm/discard a candidate, discard an unfinished confirmed task without children or dependencies in either direction (send only id, version, status=discarded and userConfirmed=true), close a work (epic) with status=done or reopen it with status=todo. Closing preserves unfinished children. Last task auto-closes the epic when all tasks are done and no candidates remain. todo=confirmed, doing=in progress, awaiting_verification=work completed for this stage and waiting for external confirmation before proceeding, paused=work on hold, done=completed. Re-read on version conflict.',
-      inputSchema: { ...editItem.shape, userConfirmed: z.boolean().optional() },
+      inputSchema: { ...editItem.shape, note, userConfirmed: z.boolean().optional() },
       annotations: write,
     },
     ({ userConfirmed, ...patch }) =>

@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { call, launch, tool } from './helpers'
 import type { Item, Snapshot } from '../packages/shared/model'
 import { readFileSync } from 'node:fs'
+import { noteSections, noteTitles } from '../apps/web/noteSections'
 test('two MCP clients coordinate with browser API and retain exact history after restart', async () => {
   mkdirSync('.test-output', { recursive: true })
   const dir = mkdtempSync('.test-output/sqlite-')
@@ -317,5 +318,62 @@ test('MCP clients share group order, leaf progress and subtree moves with the we
   } finally {
     await server.stop()
     rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('MCP detail notes keep the skill example readable and survive a status-only handoff', async () => {
+  const skill = readFileSync('skills/task-map/SKILL.md', 'utf8')
+  const example = skill.match(/```text\n(## 진행 내용\n[\s\S]*?)\n```/)?.[1]
+  assert.ok(example)
+  const sections = noteSections(example)
+  assert.deepEqual(
+    sections.map((s) => s.title),
+    noteTitles,
+  )
+  assert.ok(sections[0].entries[0].text.split(/[.!?]\s+/).length >= 2)
+  const note =
+    example +
+    '\n\n### 인수인계\n' +
+    '후속 검토 내용을 보존합니다. '.repeat(16) +
+    '\n마지막 근거도 유지합니다.'
+  const service = await launch()
+  try {
+    const claude = await service.connect('claude')
+    const codex = await service.connect('codex')
+    const descriptions = new Set<string>()
+    for (const client of [claude, codex]) {
+      const { tools } = await client.listTools()
+      for (const name of ['create_container', 'capture_task', 'update_item']) {
+        const tool = tools.find((t) => t.name === name)
+        assert.ok(tool)
+        const field = tool.inputSchema.properties?.note as { description?: string }
+        assert.ok(field.description)
+        assert.ok(!tool.inputSchema.required?.includes('note'))
+        descriptions.add(field.description)
+      }
+    }
+    assert.equal(descriptions.size, 1)
+    const p = await tool<Item>(claude, 'create_container', { kind: 'project', title: '샘플' })
+    const w = await tool<Item>(claude, 'create_container', {
+      kind: 'work',
+      parentId: p.id,
+      title: '검색 품질',
+    })
+    const task = await tool<Item>(claude, 'capture_task', { parentId: w.id, title: '검색 중복 제거', note })
+    const resume = await tool<{ unfinished: Item[] }>(codex, 'resume_work', { id: w.id })
+    assert.ok(resume.unfinished[0].note.length < note.length)
+    const { item } = await tool<{ item: Item }>(codex, 'get_item', { id: task.id })
+    assert.equal(item.note, note)
+    await tool(codex, 'update_item', {
+      id: item.id,
+      version: item.version,
+      status: 'todo',
+      userConfirmed: true,
+    })
+    const after = await tool<{ item: Item }>(claude, 'get_item', { id: task.id })
+    assert.equal(after.item.status, 'todo')
+    assert.equal(after.item.note, note)
+  } finally {
+    await service.stop()
   }
 })
