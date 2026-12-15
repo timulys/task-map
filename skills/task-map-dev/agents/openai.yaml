@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Map 개발"
+  short_description: "Task Map의 웹과 MCP를 함께 수정하고 격리된 환경에서 검증합니다"
+  default_prompt: "$task-map-dev Task Map 변경 요청을 분석하고 테스트를 포함해 구현해 주세요."

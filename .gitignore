@@ -1,0 +1,14 @@
+node_modules/
+dist/
+lib/
+data/
+.test-output/
+release/
+*.tgz
+source.tar.gz
+THIRD_PARTY_NOTICES.txt
+*.log
+*.sqlite*
+.env*
+.npmrc
+.DS_Store

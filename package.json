@@ -1,0 +1,54 @@
+{
+  "name": "task-map-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code와 Codex가 함께 쓰는 로컬 작업 지도",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "task-map": "bin/task-map.mjs"
+  },
+  "files": [
+    "bin/*.mjs",
+    "lib/api/server.cjs",
+    "docs/preview.png",
+    "dist",
+    "skills/*/SKILL.md",
+    "skills/*/agents/openai.yaml",
+    "THIRD_PARTY_NOTICES.txt",
+    "lib/source.json.gz"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/bundle.mjs",
+    "start": "node bin/task-map.mjs start",
+    "dev": "tsx apps/api/index.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "tsx tests/browser.ts",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "verify": "npm run build && npm test && npm run test:cli && npm run test:browser",
+    "package:local": "npm run build && node scripts/package.mjs",
+    "format": "prettier --write apps packages tests scripts bin vite.config.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@xyflow/react": "12.12.1",
+    "esbuild": "0.28.2",
+    "express": "5.3.0",
+    "lucide-react": "0.577.0",
+    "playwright": "1.66.0",
+    "pretendard": "1.3.9",
+    "prettier": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "zod": "4.6.7"
+  }
+}

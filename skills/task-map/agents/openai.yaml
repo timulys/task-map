@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Map"
+  short_description: "에픽과 작업을 기록하고 Claude와 Codex 사이에서 이어받습니다"
+  default_prompt: "$task-map 현재 에픽에서 진행 중인 작업과 후보를 나눠 보여 주세요."
